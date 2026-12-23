@@ -7,26 +7,26 @@
     <title>Mini-LSM Week 1 Day3 - Adbean&#39;s Blog</title><meta name="author" content="Adbean">
 <meta name="description" content="Mini-LSM Week 1 Day3 Week1 Day3 的内容，实现 SST block 编解码和 iterator
 "><meta name="keywords" content='Database, LSM'>
-  <meta itemprop="name" content="Mini-LSM Week 1 Day3">
-  <meta itemprop="description" content="Mini-LSM Week 1 Day3 Week1 Day3 的内容，实现 SST block 编解码和 iterator">
-  <meta itemprop="datePublished" content="2024-07-27T22:10:57+08:00">
-  <meta itemprop="dateModified" content="2024-07-27T22:10:57+08:00">
-  <meta itemprop="wordCount" content="2198">
-  <meta itemprop="keywords" content="Database,LSM"><meta property="og:url" content="https://ad-bean.github.io/posts/minilsm-3/">
-  <meta property="og:site_name" content="Adbean&#39;s Blog">
-  <meta property="og:title" content="Mini-LSM Week 1 Day3">
-  <meta property="og:description" content="Mini-LSM Week 1 Day3 Week1 Day3 的内容，实现 SST block 编解码和 iterator">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2024-07-27T22:10:57+08:00">
-    <meta property="article:modified_time" content="2024-07-27T22:10:57+08:00">
-    <meta property="article:tag" content="Database">
-    <meta property="article:tag" content="LSM">
+	<meta itemprop="name" content="Mini-LSM Week 1 Day3">
+	<meta itemprop="description" content="Mini-LSM Week 1 Day3 Week1 Day3 的内容，实现 SST block 编解码和 iterator">
+	<meta itemprop="datePublished" content="2024-07-27T22:10:57+08:00">
+	<meta itemprop="dateModified" content="2024-07-27T22:10:57+08:00">
+	<meta itemprop="wordCount" content="2198">
+	<meta itemprop="keywords" content="Database,LSM"><meta property="og:url" content="https://ad-bean.github.io/posts/minilsm-3/">
+	<meta property="og:site_name" content="Adbean&#39;s Blog">
+	<meta property="og:title" content="Mini-LSM Week 1 Day3">
+	<meta property="og:description" content="Mini-LSM Week 1 Day3 Week1 Day3 的内容，实现 SST block 编解码和 iterator">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-07-27T22:10:57+08:00">
+		<meta property="article:modified_time" content="2024-07-27T22:10:57+08:00">
+		<meta property="article:tag" content="Database">
+		<meta property="article:tag" content="LSM">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Mini-LSM Week 1 Day3">
-  <meta name="twitter:description" content="Mini-LSM Week 1 Day3 Week1 Day3 的内容，实现 SST block 编解码和 iterator">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mini-LSM Week 1 Day3">
+	<meta name="twitter:description" content="Mini-LSM Week 1 Day3 Week1 Day3 的内容，实现 SST block 编解码和 iterator">
 <meta name="application-name" content="Adbean&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Adbean&#39;s Blog"><meta name="theme-color" data-light="#f8f8f8" data-dark="#252627" content="#f8f8f8"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="../../favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" type="text/html" href="https://ad-bean.github.io/posts/minilsm-3/" title="Mini-LSM Week 1 Day3 - Adbean&#39;s Blog" /><link rel="prev" type="text/html" href="https://ad-bean.github.io/posts/duckdb-2019/" title="Paper Reading: DuckDB: an Embeddable Analytical Database" /><link rel="next" type="text/html" href="https://ad-bean.github.io/posts/multikernel-os/" title="Paper Reading: The Multikernel: A New OS Architecture for Scalable Multicore Systems" /><link rel="stylesheet" href="../../css/config.min.css"><link rel="stylesheet" href="../../css/style.min.css"><link rel="preload" href="../../lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="../../lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="../../lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -153,7 +153,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">|</span>                           Entry <span class="c1">#1                            | ... |</span>
 </span></span><span class="line"><span class="cl">-----------------------------------------------------------------------
 </span></span><span class="line"><span class="cl"><span class="p">|</span> key_len <span class="o">(</span>2B<span class="o">)</span> <span class="p">|</span> key <span class="o">(</span>keylen<span class="o">)</span> <span class="p">|</span> value_len <span class="o">(</span>2B<span class="o">)</span> <span class="p">|</span> value <span class="o">(</span>varlen<span class="o">)</span> <span class="p">|</span> ... <span class="p">|</span>
-</span></span><span class="line"><span class="cl">-----------------------------------------------------------------------</span></span></code></pre></div></div><p>key_len 和 value_len 都是 2 个字节，所以最长长度为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>1</mn></msup><mn>6</mn><mo>=</mo><mn>65535</mn></mrow><annotation encoding="application/x-tex">2^16 = 65535</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">65535</span></span></span></span>，一般使用 <code>u16</code> 表示</p>
+</span></span><span class="line"><span class="cl">-----------------------------------------------------------------------</span></span></code></pre></div></div><p>key_len 和 value_len 都是 2 个字节，所以最长长度为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>1</mn></msup><mn>6</mn><mo>=</mo><mn>65535</mn></mrow><annotation encoding="application/x-tex">2^16 = 65535</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">65535</span></span></span></span>，一般使用 <code>u16</code> 表示</p>
 <p>block 具有大小限制 <code>target_size</code>，除非第一个 key-value pair 超过了 block size，不然你需要保证编码后的 block size 小于或等于 <code>target_size</code> (提供的代码里，<code>target_size</code> 与 <code>block_size</code> 本质一样)</p>
 <p>当 <code>build</code> 被调用时，<code>BlockBuilder</code> 会产生 data part 和 unencoded entry offsets。信息会被存在 <code>Block</code> 结构中，key-value entries 使用 raw 格式，offsets 用单独的 vector，这减少了解码数据时不必要的内存分配和处理开销，你只需要简单地拷贝 raw block data 到 <code>data</code> vector 并且每 2 个 bytes 进行 decode entry offsets，而不是创建 <code>Vec&lt;(Vec&lt;u8&gt;, Vec&lt;u8&gt;)&gt;</code> 这样的结构，在一个 block 和内存中去存所有的 key-value pairs。这样 compact memory layout 更高效。</p>
 <p>在 <code>Block::encode</code> 和 <code>Block::decode</code>，你需要按照上述的结构 encode/decode block.</p>
@@ -331,7 +331,7 @@
 </nav></div>
       </div>
     </dialog></main><footer class="footer">
-    <div class="footer-container"><div class="footer-line powered">由 <a href="https://gohugo.io/" target="_blank" rel="external nofollow noopener noreferrer" title="Hugo 0.156.0"><img class="hugo-icon" src="../../images/hugo.min.svg" alt="Hugo logo" /> Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/hugo-fixit/FixIt" target="_blank" rel="external" title="FixIt v0.4.5"><img class="fixit-icon" src="../../images/fixit.min.svg" alt="FixIt logo" /> FixIt</a>
+    <div class="footer-container"><div class="footer-line powered">由 <a href="https://gohugo.io/" target="_blank" rel="external nofollow noopener noreferrer" title="Hugo 0.166.0"><img class="hugo-icon" src="../../images/hugo.min.svg" alt="Hugo logo" /> Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/hugo-fixit/FixIt" target="_blank" rel="external" title="FixIt v0.4.5"><img class="fixit-icon" src="../../images/fixit.min.svg" alt="FixIt logo" /> FixIt</a>
         </div><div class="footer-line copyright" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright" aria-hidden="true"></i>
             <span itemprop="copyrightYear">2026</span><span class="author" itemprop="copyrightHolder">
               <a href="https://github.com/ad-bean" target="_blank" rel="external nofollow noopener noreferrer">Adbean</a></span></div></div>

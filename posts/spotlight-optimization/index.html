@@ -7,26 +7,26 @@
     <title>MacOS 26 Tahoe Spotlight 踩坑记: 优化 App 搜索命中 - Adbean&#39;s Blog</title><meta name="author" content="Adbean">
 <meta name="description" content="问题 更新 macOS 26 后，按 Cmd&#43;Space 搜 code，出来的不是 App，是一堆别的东西。搜 outlook，第一个结果是 outlook_item.go，一个 Go 依赖源码文件，回车打开的是代码，不是 Outlook。
 "><meta name="keywords" content='macOS, Spotlight'>
-  <meta itemprop="name" content="MacOS 26 Tahoe Spotlight 踩坑记: 优化 App 搜索命中">
-  <meta itemprop="description" content="问题 更新 macOS 26 后，按 Cmd&#43;Space 搜 code，出来的不是 App，是一堆别的东西。搜 outlook，第一个结果是 outlook_item.go，一个 Go 依赖源码文件，回车打开的是代码，不是 Outlook。">
-  <meta itemprop="datePublished" content="2026-12-22T16:45:52+08:00">
-  <meta itemprop="dateModified" content="2026-12-22T16:45:52+08:00">
-  <meta itemprop="wordCount" content="1229">
-  <meta itemprop="keywords" content="MacOS,Spotlight"><meta property="og:url" content="https://ad-bean.github.io/posts/spotlight-optimization/">
-  <meta property="og:site_name" content="Adbean&#39;s Blog">
-  <meta property="og:title" content="MacOS 26 Tahoe Spotlight 踩坑记: 优化 App 搜索命中">
-  <meta property="og:description" content="问题 更新 macOS 26 后，按 Cmd&#43;Space 搜 code，出来的不是 App，是一堆别的东西。搜 outlook，第一个结果是 outlook_item.go，一个 Go 依赖源码文件，回车打开的是代码，不是 Outlook。">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2026-12-22T16:45:52+08:00">
-    <meta property="article:modified_time" content="2026-12-22T16:45:52+08:00">
-    <meta property="article:tag" content="MacOS">
-    <meta property="article:tag" content="Spotlight">
+	<meta itemprop="name" content="MacOS 26 Tahoe Spotlight 踩坑记: 优化 App 搜索命中">
+	<meta itemprop="description" content="问题 更新 macOS 26 后，按 Cmd&#43;Space 搜 code，出来的不是 App，是一堆别的东西。搜 outlook，第一个结果是 outlook_item.go，一个 Go 依赖源码文件，回车打开的是代码，不是 Outlook。">
+	<meta itemprop="datePublished" content="2026-12-22T16:45:52+08:00">
+	<meta itemprop="dateModified" content="2026-12-22T16:45:52+08:00">
+	<meta itemprop="wordCount" content="1229">
+	<meta itemprop="keywords" content="MacOS,Spotlight"><meta property="og:url" content="https://ad-bean.github.io/posts/spotlight-optimization/">
+	<meta property="og:site_name" content="Adbean&#39;s Blog">
+	<meta property="og:title" content="MacOS 26 Tahoe Spotlight 踩坑记: 优化 App 搜索命中">
+	<meta property="og:description" content="问题 更新 macOS 26 后，按 Cmd&#43;Space 搜 code，出来的不是 App，是一堆别的东西。搜 outlook，第一个结果是 outlook_item.go，一个 Go 依赖源码文件，回车打开的是代码，不是 Outlook。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-22T16:45:52+08:00">
+		<meta property="article:modified_time" content="2026-12-22T16:45:52+08:00">
+		<meta property="article:tag" content="MacOS">
+		<meta property="article:tag" content="Spotlight">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MacOS 26 Tahoe Spotlight 踩坑记: 优化 App 搜索命中">
-  <meta name="twitter:description" content="问题 更新 macOS 26 后，按 Cmd&#43;Space 搜 code，出来的不是 App，是一堆别的东西。搜 outlook，第一个结果是 outlook_item.go，一个 Go 依赖源码文件，回车打开的是代码，不是 Outlook。">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="MacOS 26 Tahoe Spotlight 踩坑记: 优化 App 搜索命中">
+	<meta name="twitter:description" content="问题 更新 macOS 26 后，按 Cmd&#43;Space 搜 code，出来的不是 App，是一堆别的东西。搜 outlook，第一个结果是 outlook_item.go，一个 Go 依赖源码文件，回车打开的是代码，不是 Outlook。">
 <meta name="application-name" content="Adbean&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Adbean&#39;s Blog"><meta name="theme-color" data-light="#f8f8f8" data-dark="#252627" content="#f8f8f8"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="../../favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" type="text/html" href="https://ad-bean.github.io/posts/spotlight-optimization/" title="MacOS 26 Tahoe Spotlight 踩坑记: 优化 App 搜索命中 - Adbean&#39;s Blog" /><link rel="prev" type="text/html" href="https://ad-bean.github.io/reading-map/" title="Reading Map" /><link rel="stylesheet" href="../../css/config.min.css"><link rel="stylesheet" href="../../css/style.min.css"><link rel="preload" href="../../lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="../../lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="../../lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -274,7 +274,7 @@
 </nav></div>
       </div>
     </dialog></main><footer class="footer">
-    <div class="footer-container"><div class="footer-line powered">由 <a href="https://gohugo.io/" target="_blank" rel="external nofollow noopener noreferrer" title="Hugo 0.156.0"><img class="hugo-icon" src="../../images/hugo.min.svg" alt="Hugo logo" /> Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/hugo-fixit/FixIt" target="_blank" rel="external" title="FixIt v0.4.5"><img class="fixit-icon" src="../../images/fixit.min.svg" alt="FixIt logo" /> FixIt</a>
+    <div class="footer-container"><div class="footer-line powered">由 <a href="https://gohugo.io/" target="_blank" rel="external nofollow noopener noreferrer" title="Hugo 0.166.0"><img class="hugo-icon" src="../../images/hugo.min.svg" alt="Hugo logo" /> Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/hugo-fixit/FixIt" target="_blank" rel="external" title="FixIt v0.4.5"><img class="fixit-icon" src="../../images/fixit.min.svg" alt="FixIt logo" /> FixIt</a>
         </div><div class="footer-line copyright" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright" aria-hidden="true"></i>
             <span itemprop="copyrightYear">2026</span><span class="author" itemprop="copyrightHolder">
               <a href="https://github.com/ad-bean" target="_blank" rel="external nofollow noopener noreferrer">Adbean</a></span></div></div>

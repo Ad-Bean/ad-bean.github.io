@@ -7,25 +7,25 @@
     <title>Paper Reading: Ownership: A Distributed Futures System for Fine-Grained Tasks - Adbean&#39;s Blog</title><meta name="author" content="Adbean">
 <meta name="description" content="Ownership: A Distributed Futures System for Fine-Grained Tasks 分布式系统中的一些任务调度的论文，本来是要看 Ray 的，同样都是 UCB 的研究（分布式机器学习框架）
 "><meta name="keywords" content='Paper Reading'>
-  <meta itemprop="name" content="Paper Reading: Ownership: A Distributed Futures System for Fine-Grained Tasks">
-  <meta itemprop="description" content="Ownership: A Distributed Futures System for Fine-Grained Tasks 分布式系统中的一些任务调度的论文，本来是要看 Ray 的，同样都是 UCB 的研究（分布式机器学习框架）">
-  <meta itemprop="datePublished" content="2024-11-10T16:27:22-05:00">
-  <meta itemprop="dateModified" content="2024-11-10T16:27:22-05:00">
-  <meta itemprop="wordCount" content="10601">
-  <meta itemprop="keywords" content="Paper Reading"><meta property="og:url" content="https://ad-bean.github.io/posts/paper-ownership/">
-  <meta property="og:site_name" content="Adbean&#39;s Blog">
-  <meta property="og:title" content="Paper Reading: Ownership: A Distributed Futures System for Fine-Grained Tasks">
-  <meta property="og:description" content="Ownership: A Distributed Futures System for Fine-Grained Tasks 分布式系统中的一些任务调度的论文，本来是要看 Ray 的，同样都是 UCB 的研究（分布式机器学习框架）">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2024-11-10T16:27:22-05:00">
-    <meta property="article:modified_time" content="2024-11-10T16:27:22-05:00">
-    <meta property="article:tag" content="Paper Reading">
+	<meta itemprop="name" content="Paper Reading: Ownership: A Distributed Futures System for Fine-Grained Tasks">
+	<meta itemprop="description" content="Ownership: A Distributed Futures System for Fine-Grained Tasks 分布式系统中的一些任务调度的论文，本来是要看 Ray 的，同样都是 UCB 的研究（分布式机器学习框架）">
+	<meta itemprop="datePublished" content="2024-11-10T16:27:22-05:00">
+	<meta itemprop="dateModified" content="2024-11-10T16:27:22-05:00">
+	<meta itemprop="wordCount" content="10601">
+	<meta itemprop="keywords" content="Paper Reading"><meta property="og:url" content="https://ad-bean.github.io/posts/paper-ownership/">
+	<meta property="og:site_name" content="Adbean&#39;s Blog">
+	<meta property="og:title" content="Paper Reading: Ownership: A Distributed Futures System for Fine-Grained Tasks">
+	<meta property="og:description" content="Ownership: A Distributed Futures System for Fine-Grained Tasks 分布式系统中的一些任务调度的论文，本来是要看 Ray 的，同样都是 UCB 的研究（分布式机器学习框架）">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-11-10T16:27:22-05:00">
+		<meta property="article:modified_time" content="2024-11-10T16:27:22-05:00">
+		<meta property="article:tag" content="Paper Reading">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Paper Reading: Ownership: A Distributed Futures System for Fine-Grained Tasks">
-  <meta name="twitter:description" content="Ownership: A Distributed Futures System for Fine-Grained Tasks 分布式系统中的一些任务调度的论文，本来是要看 Ray 的，同样都是 UCB 的研究（分布式机器学习框架）">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Paper Reading: Ownership: A Distributed Futures System for Fine-Grained Tasks">
+	<meta name="twitter:description" content="Ownership: A Distributed Futures System for Fine-Grained Tasks 分布式系统中的一些任务调度的论文，本来是要看 Ray 的，同样都是 UCB 的研究（分布式机器学习框架）">
 <meta name="application-name" content="Adbean&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Adbean&#39;s Blog"><meta name="theme-color" data-light="#f8f8f8" data-dark="#252627" content="#f8f8f8"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="../../favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" type="text/html" href="https://ad-bean.github.io/posts/paper-ownership/" title="Paper Reading: Ownership: A Distributed Futures System for Fine-Grained Tasks - Adbean&#39;s Blog" /><link rel="prev" type="text/html" href="https://ad-bean.github.io/posts/memo-class-1/" title="阅读笔记：编程高手必学的内存知识 01" /><link rel="next" type="text/html" href="https://ad-bean.github.io/posts/paper-delta-lake/" title="Paper Reading: Delta Lake High-Performance ACID Table Storage over Cloud Object Stores" /><link rel="stylesheet" href="../../css/config.min.css"><link rel="stylesheet" href="../../css/style.min.css"><link rel="preload" href="../../lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="../../lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="../../lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -568,7 +568,7 @@ The paper mentions some future work in section 7, it says that it might support 
 </nav></div>
       </div>
     </dialog></main><footer class="footer">
-    <div class="footer-container"><div class="footer-line powered">由 <a href="https://gohugo.io/" target="_blank" rel="external nofollow noopener noreferrer" title="Hugo 0.156.0"><img class="hugo-icon" src="../../images/hugo.min.svg" alt="Hugo logo" /> Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/hugo-fixit/FixIt" target="_blank" rel="external" title="FixIt v0.4.5"><img class="fixit-icon" src="../../images/fixit.min.svg" alt="FixIt logo" /> FixIt</a>
+    <div class="footer-container"><div class="footer-line powered">由 <a href="https://gohugo.io/" target="_blank" rel="external nofollow noopener noreferrer" title="Hugo 0.166.0"><img class="hugo-icon" src="../../images/hugo.min.svg" alt="Hugo logo" /> Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/hugo-fixit/FixIt" target="_blank" rel="external" title="FixIt v0.4.5"><img class="fixit-icon" src="../../images/fixit.min.svg" alt="FixIt logo" /> FixIt</a>
         </div><div class="footer-line copyright" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright" aria-hidden="true"></i>
             <span itemprop="copyrightYear">2026</span><span class="author" itemprop="copyrightHolder">
               <a href="https://github.com/ad-bean" target="_blank" rel="external nofollow noopener noreferrer">Adbean</a></span></div></div>
